@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Streaming Studio — Livestream workspace for Shopee sellers</title>
+  <meta name="description" content="AI Streaming Studio is a seller-side livestream operations workspace with Shopee Livestream Open API integration, product preparation, scripts, voice and avatar.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="index.html"><span class="brand-mark">AIS</span> AI Streaming Studio</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#shopee">Shopee Open API</a>
+      <a href="#integrity">AI disclosure</a>
+      <a href="reviewer.html">Reviewer guide</a>
+      <a href="docs.html">Documentation</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <span class="eyebrow">Seller-side livestream workspace</span>
+    <h1>Prepare the story. Stay present in the live room.</h1>
+    <p class="lede">AI Streaming Studio brings product content, selling scripts, voice, avatar and live-room controls into one local workspace for Shopee sellers in Vietnam.</p>
+    <div class="pill-row">
+      <span class="pill solid">Shopee Livestream Open API</span>
+      <span class="pill">Product management</span>
+      <span class="pill">Comment reply workflow</span>
+      <span class="pill">Local-first data</span>
+    </div>
+    <p style="margin:18px 0 0;font-size:15px"><a href="reviewer.html"><strong>Shopee reviewer?</strong> Open the reviewer guide for the test path, API data flow and safety controls →</a></p>
+    <figure class="hero-shot">
+      <img src="assets/product-management.png" width="1600" height="1000" alt="AI Streaming Studio product management screen: product list, livestream product set and ordering controls.">
+    </figure>
+  </section>
+
+  <section class="wrap" id="features">
+    <div class="section-head">
+      <span class="eyebrow">One workspace</span>
+      <h2>From product preparation to live-room actions.</h2>
+      <p>The seller stays in control of the content. The app keeps the routine steps organised around the livestream.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><span class="num">01</span><h3>Prepare products</h3><p>Build a product library with names, prices, SKU, descriptions and image sets. Open API enrichment can fill the complete gallery, description and model variants from a Shopee item ID.</p></article>
+      <article class="card"><span class="num">02</span><h3>Shape the content</h3><p>Prepare product facts, selling points, questions and answers, then turn them into script and audio blocks for an AI-assisted livestream flow.</p></article>
+      <article class="card"><span class="num">03</span><h3>Choose an avatar voice</h3><p>Use the avatar and voice settings in the workspace to prepare the presenter side of the livestream before the session begins.</p></article>
+      <article class="card"><span class="num">04</span><h3>Read the room</h3><p>Load new viewer comments into the existing reply workflow. The seller can route product questions to prepared content and prepare a text reply.</p></article>
+      <article class="card"><span class="num">05</span><h3>Control the product bag</h3><p>Show a product, move an item to the front, or clone the current live product list into the local product library for preparation and enrichment.</p></article>
+      <article class="card"><span class="num">06</span><h3>Keep data local</h3><p>The app is a portable desktop workspace. Business data is stored on the seller's computer; access to Shopee is granted by the seller through OAuth.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap" id="shopee">
+    <div class="band">
+      <div class="section-head">
+        <span class="eyebrow">Official integration</span>
+        <h2>Built around the Shopee Livestream Open API.</h2>
+        <p>Authorisation uses the seller's Shopee session. The app signs Livestream requests with the authorised user_id and keeps sandbox and production credentials separate.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><span class="num">1</span><h3>Authorise with OAuth</h3><p>The seller opens the Shopee authorisation page from the app. The returned code is exchanged through the official token endpoint. Tokens are encrypted locally with Windows DPAPI.</p></article>
+        <article class="card"><span class="num">2</span><h3>Read the live room</h3><p>Use the Livestream API for live items, the showing item, comments and product details. Reading works with a session_id supplied by the seller or discovered from the active Shopee Live page.</p></article>
+        <article class="card"><span class="num">3</span><h3>Act with permission</h3><p>Seller-enabled actions such as posting a reply, showing a product or updating the product order use the corresponding Shopee Livestream API. The app keeps a DOM fallback mode for troubleshooting.</p></article>
+      </div>
+      <p style="margin:22px 0 0"><a href="docs.html">Read the technical overview →</a></p>
+    </div>
+  </section>
+
+  <section class="wrap" id="integrity">
+    <div class="split">
+      <div class="section-head">
+        <span class="eyebrow">Engagement integrity</span>
+        <h2>Real viewer replies. No fake audience.</h2>
+        <p>AI Streaming Studio helps the seller respond to real comments. It does not create viewers, likes, follows or comments.</p>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>Replies use the seller's own account.</strong> Real comments are read through the Shopee Livestream API; the seller's reply is posted through the same authorised account.</li>
+          <li><strong>No fake engagement.</strong> The build has no automation for fake viewer accounts, likes/hearts, follows, views, shares, gifts, votes or third-party engagement services.</li>
+          <li><strong>AI is disclosed.</strong> The app includes an on-stream <strong>“AI GENERATED”</strong> badge overlay, enabled by default in the final livestream output. The operator keeps the label visible whenever AI-generated content is shown.</li>
+          <li><strong>Session registration stays with the seller.</strong> AI avatar/voice is used for the seller's registered livestream sessions through Shopee's per-session process; the app does not bypass that step.</li>
+        </ul>
+        <div class="callout"><strong>Reviewer detail:</strong> the <a href="reviewer.html#integrity">AI disclosure &amp; engagement integrity</a> section maps exactly what the app does and does not automate.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="split">
+      <div class="section-head">
+        <span class="eyebrow">Who it is for</span>
+        <h2>For sellers who run their own shop.</h2>
+        <p>AI Streaming Studio is a seller-side tool for a single business and its livestream workflow.</p>
+      </div>
+      <div class="prose">
+        <p>The app supports product preparation, product-set planning, script and audio preparation, avatar setup, and practical live-room operations. It is not a marketplace, payment service, or a buyer-data service.</p>
+        <p>We do <strong>not</strong> request buyer personally identifiable information such as names, phone numbers, email addresses or delivery addresses. The integration is focused on the seller's own products and livestream content.</p>
+        <div class="callout"><strong>Data stays close.</strong> Product data, scripts, voice assets and settings live on the seller's machine. Shopee access can be revoked from settings or from the seller's Shopee account.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 AI Streaming Studio · Seller-side livestream workspace</span>
+    <span class="footer-links"><a href="reviewer.html">Reviewer guide</a><a href="docs.html">Documentation</a><a href="privacy.html">Privacy</a><a href="index.html#integrity">AI disclosure</a><a href="index.html#shopee">Shopee Open API</a></span>
+  </div>
+</footer>
+</body>
+</html>
