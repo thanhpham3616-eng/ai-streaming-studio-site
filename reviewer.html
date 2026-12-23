@@ -84,22 +84,17 @@
     <ol>
       <li><strong>Open the product library.</strong> The local workspace shows the seller's prepared products with version history, images, price, SKU and model variants. This part works without an ongoing live session.</li>
       <li><strong>Inspect the Shopee connection.</strong> In <em>Settings → Shopee Open API</em>, the selected environment, Partner ID, authorised user/shop and last API result are visible. Partner keys and tokens are never displayed in full.</li>
-      <li><strong>Open Live Setup.</strong> The seller-facing controls show the selected LiveBot source, feature switches, the live <code>session_id</code> field and the read-only Open API ↔ DOM comparison tool.</li>
+      <li><strong>Open Live Setup.</strong> The seller-facing controls show the Shopee integration feature switches and the live <code>session_id</code> field used by the Open API calls.</li>
       <li><strong>Apply seller authorisation.</strong> Choose a Shopee environment, enter its Partner ID/Key, then create the official OAuth link. The seller signs in to their own Shopee account to grant access.</li>
       <li><strong>Use an active live session.</strong> For Livestream API operations, set/read the current <code>session_id</code>. The available live actions are reading comments, posting a reply, reading/setting the showing product and updating the product order.</li>
       <li><strong>Check acknowledgement and state.</strong> After a showing-product change, the app calls <code>get_show_item</code> to verify the shown item. Read and write actions are visible in the local logs and/or controls.</li>
     </ol>
-    <figure class="hero-shot" style="margin-top:26px">
-      <img src="assets/live-setup.png" width="1600" height="1000" alt="AI Streaming Studio Live Setup screen with LiveBot source selector and Shopee Live session_id field.">
-    </figure>
-    <p style="margin-top:10px;color:var(--muted);font-size:14px">Actual Live Setup screen. The screenshot was taken in Chrome/DOM fallback mode; switch the source to <em>Shopee Open API</em> to use the API path described here.</p>
-
     <h2 id="safety">Safety controls</h2>
     <ul>
-      <li><strong>Feature-level switches.</strong> Automatic replies, product actions and manual chat can be disabled separately in Live Setup. The master LiveBot switch blocks write actions when off.</li>
+      <li><strong>Feature-level switches.</strong> Automatic replies, product actions and manual chat can be disabled separately in Live Setup. The master integration switch blocks write actions when off.</li>
       <li><strong>Own comments are skipped.</strong> Comments made by the authorised seller account are marked as host comments before the auto-reply workflow, preventing the app from answering its own replies.</li>
       <li><strong>150-character API limit handled.</strong> <code>post_comment</code> only accepts up to 150 characters; longer prepared replies are split at sentence/word boundaries and posted sequentially.</li>
-      <li><strong>Fallback modes.</strong> Read operations can fall back to the existing DOM mode on API failure when Chrome is available. For writing a chat reply, the app does not silently retry through DOM after an API attempt, avoiding duplicate comments.</li>
+      <li><strong>Open API only for Shopee actions.</strong> Shopee livestream reads and writes use the official Open API; failed API calls are surfaced and do not silently fall back to browser automation. A failed reply is reported, never retried through a browser after an API attempt, avoiding duplicate comments.</li>
       <li><strong>No silent credential exposure.</strong> Keys and tokens are masked in the UI and stored with Windows DPAPI. The app never asks for the seller's Shopee password.</li>
       <li><strong>No data is stored by this website.</strong> This GitHub Pages website is static; it contains no analytics, cookies or backend database.</li>
     </ul>
@@ -123,7 +118,7 @@
       <li><strong>Automated regression suite:</strong> 82 tests pass; Python compile and JavaScript syntax checks pass. Tests use temporary databases and mocked HTTP calls; they never touch the real shop or credentials.</li>
       <li><strong>Shopee client tests:</strong> URL/signature construction, OAuth state and callback handling, token storage/refresh, Product API helpers, Livestream comment/item/show/order wrappers and request validation.</li>
       <li><strong>Product enrichment tests:</strong> item base info + model info mapping to name, SKU, description, price, gallery, option images, variants and a version record; API-error and image-download-failure fallback; no overwrite of existing images when all new downloads fail.</li>
-      <li><strong>LiveBot API-mode tests:</strong> API comments mapped to the existing comment workflow; host comments detected by seller user_id; replies above the 150-character <code>post_comment</code> limit split safely; show-item update verified with <code>get_show_item</code>; reorder keeps all items and their shop_id.</li>
+      <li><strong>Livestream API tests:</strong> API comments mapped to the existing comment workflow; host comments detected by seller user_id; replies above the 150-character <code>post_comment</code> limit split safely; show-item update verified with <code>get_show_item</code>; reorder keeps all items and their shop_id.</li>
       <li><strong>Runtime checks:</strong> the portable build starts, serves the local UI, applies database migration, exposes the sandbox/production environment selector, and the Settings/API test controls load without errors.</li>
       <li><strong>Live API availability:</strong> the full live path requires a current seller live session and an authorised Seller Streamer token. Some sandbox detail calls returned <code>product is not found</code> for items that the list API returned; the app preserves existing data and reports the error rather than writing incomplete fields.</li>
     </ul>

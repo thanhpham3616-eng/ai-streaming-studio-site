@@ -1,6 +1,6 @@
 # AI Streaming Studio — GitHub Pages site
 
-Static product overview, documentation and privacy page for the AI Streaming Studio Go Live profile.
+Static product overview, reviewer guide, documentation and privacy page for the AI Streaming Studio Go Live profile.
 
 ## Publish
 
@@ -13,7 +13,7 @@ Static product overview, documentation and privacy page for the AI Streaming Stu
    - `styles.css`
    - `.nojekyll`
    - `assets/product-management.png`
-   - `assets/live-setup.png`
+   - `assets/voice-studio.png`
 3. In the repository: **Settings → Pages → Build and deployment → Deploy from a branch**.
 4. Branch `main`, folder `/ (root)`, then **Save**.
 5. Wait for the deployment. The Pages URL will be:

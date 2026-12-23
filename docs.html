@@ -30,7 +30,7 @@
     <a class="top-link" href="index.html">← Back to overview</a>
     <h2 id="overview">Overview</h2>
     <p>AI Streaming Studio is a local desktop workspace for sellers who prepare and operate their own Shopee livestreams. It combines a product library, product sets, prepared scripts and audio, avatar/voice settings, and a live-control panel. The application is intended for a seller's own business use.</p>
-    <p>The current build has a Shopee Open API integration for Livestream Management alongside a Chrome/DOM fallback mode. The seller can select the source in Live Setup.</p>
+    <p>The reviewed build uses the Shopee Open API for Livestream Management: authorised Product API calls fill the local product library, and Livestream API calls read the live items/comments and perform seller-enabled actions.</p>
 
     <h2 id="architecture">Architecture</h2>
     <ul>
@@ -54,7 +54,6 @@
         <tr><td>AI content</td><td>DeepSeek API, configured by the seller</td><td>Optional product research, selling points, Q&amp;A, scripts and reply suggestions. Seller controls key, endpoint, model and daily token limit.</td></tr>
         <tr><td>Text-to-speech</td><td>VieNeu 3.8.7; ONNX CPU / optional bundled PyTorch GPU / optional native GGUF runtime</td><td>Vietnamese speech synthesis for the livestream audio queue. Backend is selected in settings; the portable build bundles the runtimes it needs.</td></tr>
         <tr><td>Avatar &amp; live video</td><td>LiveTalking with MuseTalk-based avatar assets; MediaMTX; FFmpeg</td><td>Avatar preparation and playback, media conversion and the local RTMP/WebRTC pipeline used during a live session.</td></tr>
-        <tr><td>Optional browser bridge</td><td>Chrome DevTools Protocol via WebSocket; dedicated persistent Chrome profile</td><td>Legacy/DOM fallback for LiveBot when the seller selects Chrome/DOM mode. Open API mode does not need Chrome for LiveBot reads/writes.</td></tr>
         <tr><td>Distribution</td><td>PyInstaller onedir/windowed build</td><td>Portable Windows package <code>AIStreamingStudio.exe</code> with bundled runtime/vendor dependencies. No installer or cloud deployment is required.</td></tr>
       </tbody>
     </table>
@@ -67,9 +66,7 @@
               ├──► Shopee Open Platform v2 (OAuth, Product API, Livestream API) via httpx
               ├──► DeepSeek API (optional; seller-configured)
               ├──► VieNeu TTS (CPU ONNX / optional GPU / native)
-              └──► LiveTalking + MuseTalk → MediaMTX / FFmpeg pipeline
-
-Optional fallback: Chrome LiveBot via CDP (only when seller selects DOM/shadow mode)</pre>
+              └──► LiveTalking + MuseTalk → MediaMTX / FFmpeg pipeline</pre>
     <p>Only the seller's configured external endpoints (Shopee Open Platform, the AI endpoint in Settings, and optional browser sign-in) are contacted. The local FastAPI service is bound to localhost and is not a public server.</p>
 
     <h2 id="integrity">AI disclosure &amp; engagement integrity</h2>
@@ -99,7 +96,7 @@ Optional fallback: Chrome LiveBot via CDP (only when seller selects DOM/shadow m
     <div class="callout"><strong>Session context.</strong> Livestream calls require the current <code>session_id</code>. The app can use a session_id entered by the seller or discover it from the active Shopee Live URL in the local browser. Product API calls (the product library) do not require a live session.</div>
     <h3>Safety behaviour</h3>
     <ul>
-      <li>Open API is optional. If the seller has not authorised or a call fails, the app can retain previously cloned product data and use the existing local DOM mode where available.</li>
+      <li>If Shopee API is not authorised or a call fails, the app retains previously cloned product data and reports the API error; it does not write incomplete fields.</li>
       <li>Replies posted through the API are capped at Shopee's 150-character comment limit and long replies are split at natural boundaries.</li>
       <li>Comments authored by the authenticated seller account are marked as host comments and are not auto-answered.</li>
       <li>Sandbox and production partner credentials and tokens are stored in separate slots.</li>
@@ -131,7 +128,7 @@ Optional fallback: Chrome LiveBot via CDP (only when seller selects DOM/shadow m
     <h3>Environment separation</h3>
     <p>Sandbox and production use separate Partner IDs, Partner keys, access tokens and metadata in the local database. The environment selector only changes which slot is active; switching it does not copy credentials between environments. Production credentials are available only after Shopee approves Go Live.</p>
     <h3>Live session boundary</h3>
-    <p>Livestream calls need a numeric <code>session_id</code>. The app reads it from a seller entry or from the active Shopee Live URL exposed by the local browser; it does not list or enumerate sessions belonging to other shops. This build does not create, start or end a Shopee live session through the API. Those lifecycle operations remain in Shopee's own seller tools.</p>
+    <p>Livestream calls need a numeric <code>session_id</code>. The seller supplies the current session ID in Live Setup (the operator registers the AI avatar session through Shopee's process). The app does not list or enumerate sessions belonging to other shops. This build does not create, start or end a Shopee live session through the API. Those lifecycle operations remain in Shopee's own seller tools.</p>
 
     <h2 id="data">Data &amp; privacy</h2>
     <ul>
@@ -146,7 +143,7 @@ Optional fallback: Chrome LiveBot via CDP (only when seller selects DOM/shadow m
     <ul>
       <li>Product library and product-set preparation are available without a live session.</li>
       <li>To exercise Livestream Management operations, a Seller Streamer OAuth authorisation and an active live <code>session_id</code> are required.</li>
-      <li>The seller-facing modes are documented in Live Setup: <code>Shopee Open API</code>, <code>shadow</code> (DOM primary with API comparison), and <code>Chrome LiveBot (DOM)</code>.</li>
+      <li>Shopee reads and writes in the reviewed integration use the official Open API. No browser automation is part of the reviewed Shopee flow.</li>
       <li>AI Streaming Studio is a desktop-only build. There is no hosted account, no public application server and no reviewer login.</li>
     </ul>
     <p><a href="reviewer.html">Open the reviewer guide for the data-flow mapping and verification evidence →</a> · <a href="privacy.html">Read the privacy notice →</a></p>
